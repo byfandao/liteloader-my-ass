@@ -1,18 +1,26 @@
 <h1 align="center">liteloader-my-ass</h1>
 
-<p align="center"><b>LiteLoaderCC 好在哪，糙在哪，装之前先看完。</b></p>
+<p align="center"><b>全网爆火，装个插件就能防封号？<br>作者自己都没拿付费号试过。</b></p>
 
-<p align="center"><a href="https://fandao.dev/liteloader/">网页版</a> · <a href="evidence/">证据</a> · <a href="https://x.com/byfandao">X @byfandao</a></p>
+<p align="center"><a href="evidence/">证据</a> · <a href="https://x.com/byfandao">X @byfandao</a></p>
 
-## 先说说它是什么
+这两天 LiteLoaderCC 火疯了，一堆人冲着防封号往 Claude Desktop 上装。
 
-[LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC)，一个给 Claude Desktop 用的开源插件框架，自带一个叫 Anti Check 的插件，专门改客户端上报的设备信息。
+这么多用户，这么多佬，真觉得装个插件就能防封？
 
-作者自己的 Ultra 号 12 月 16 日被封，第二天新开的 Pro 只活了三天。他气不过，就做了这个。
+有人问付费号效果，作者回的是「[暂无](https://linux.do/t/topic/3436061/11)」。他自己呢，「[暂时转GPT了](https://linux.do/t/topic/3436061/96)」。
+
+信他的有福了。
+
+## 先看它有多火
+
+仓库 27 日还是 540 星，28 日下午到了 1597 星。[Linux do 原帖](https://linux.do/t/topic/3436061) 1.2 万浏览、1203 个赞，标题写的是「全网首发！我彻底破解了Claude客户端的风控上报逻辑，颠覆想象！」
 
 ![LiteLoaderCC 的 GitHub 首页，1.6k 星](images/repo.png)
 
-这两天它火了。仓库 27 日还是 540 星，28 日下午到了 1597 星。[Linux do 原帖](https://linux.do/t/topic/3436061) 1.2 万浏览、1203 个赞，标题写的是「全网首发！我彻底破解了Claude客户端的风控上报逻辑，颠覆想象！」
+它叫 [LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC)，装在 Claude Desktop 上，自带一个叫 Anti Check 的插件，专门改客户端上报的设备信息。
+
+作者自己的 Ultra 号 12 月 16 日被封，第二天新开的 Pro 只活了三天。他气不过，就做了这个。
 
 ## 他做得好的
 
@@ -67,6 +75,12 @@
 
 [原帖 #95 楼](https://linux.do/t/topic/3436061/95)
 
+他自己呢？暂时转 GPT 了。
+
+![作者在原帖 96 楼的回复](images/floor-96.png)
+
+[原帖 #96 楼](https://linux.do/t/topic/3436061/96)
+
 这些话全在楼里，往下翻就能看到。
 
 ## 我们的建议
@@ -87,7 +101,7 @@
 它讲的是 LiteLoaderCC，一个给 Claude Desktop 用的插件框架，自带改设备信息的插件 Anti Check。要点：
 1. 做得好的：把 Claude Desktop 的加密设备检查拆开了，一次离线运行有 153 次查询、136 个字段。
 2. 糙的：作者饭导 27 日点名的问题里，能逐条对上的 10 处，v1.11.1 改了 4 处，6 处没动。45 小时发了 12 版。项目主页写着「不承诺防封」。
-3. 插件作者自己在原帖说过：标题党了一下，服务端是黑盒，只能希望它生效（77 楼）；能正常用就没必要装，突然换设备信息本身也是一种特征（105 楼）；付费号测试暂无（11 楼），希望有余力的人帮忙测（95 楼）。
+3. 插件作者自己在原帖说过：标题党了一下，服务端是黑盒，只能希望它生效（77 楼）；能正常用就没必要装，突然换设备信息本身也是一种特征（105 楼）；付费号测试暂无（11 楼），希望有余力的人帮忙测（95 楼）；他自己暂时转 GPT 了（96 楼）。
 4. 作者饭导的建议：永远别用 Claude Desktop，用官方终端的 Claude Code。
 
 请你做三件事：

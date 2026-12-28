@@ -46,4 +46,4 @@
 
 ## 作者原话
 
-截图在 [`images/`](../images/)，回复别人时的对方名字已经遮掉。原帖：[#11](https://linux.do/t/topic/3436061/11)、[#77](https://linux.do/t/topic/3436061/77)、[#95](https://linux.do/t/topic/3436061/95)、[#105](https://linux.do/t/topic/3436061/105)。
+截图在 [`images/`](../images/)，回复别人时的对方名字已经遮掉。原帖：[#11](https://linux.do/t/topic/3436061/11)、[#77](https://linux.do/t/topic/3436061/77)、[#95](https://linux.do/t/topic/3436061/95)、[#96](https://linux.do/t/topic/3436061/96)、[#105](https://linux.do/t/topic/3436061/105)。
