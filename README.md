@@ -2,7 +2,7 @@
 
 <p align="center"><b>全网爆火，装个插件就能防封号？<br>作者自己都没拿付费号试过。</b></p>
 
-<p align="center"><a href="evidence/">证据</a> · <a href="https://x.com/byfandao">X @byfandao</a></p>
+<p align="center"><a href="https://fandao.dev/liteloader/">网页版</a> · <a href="evidence/">证据</a> · <a href="https://x.com/byfandao">X @byfandao</a></p>
 
 这两天 LiteLoaderCC 火疯了，一堆人冲着防封号往 Claude Desktop 上装。
 
