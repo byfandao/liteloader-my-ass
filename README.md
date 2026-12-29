@@ -1,114 +1,180 @@
-<h1 align="center">liteloader-my-ass</h1>
+<p align="center">
+  <img src="images/hero-banner.png" width="100%" alt="装个插件就能防 Claude 封号？33 小时，从破解风控演到了主页挂币">
+</p>
 
-<p align="center"><b>全网爆火，装个插件就能防封号？<br>作者自己都没拿付费号试过。</b></p>
+<p align="center">
+  <a href="#把仓库丢给你的-ai"><b>丢给你的 AI 核验</b></a> ·
+  <a href="#33-小时从防封神器演到了主页挂币">33 小时反转与挂币</a> ·
+  <a href="#官方撤掉遥测真不是什么好事">撤掉遥测不是好事</a> ·
+  <a href="#靠插件给-desktop-防封从根上就是左右脑互搏">插件硬伤与作者原话</a> ·
+  <a href="#拿开源的-cpa-比一下什么才叫正确的技术路径">CPA 路径对照</a> ·
+  <a href="evidence/">证据清单</a>
+</p>
 
-<p align="center"><a href="https://fandao.dev/liteloader/">网页版</a> · <a href="evidence/">证据</a> · <a href="https://x.com/byfandao">X @byfandao</a></p>
+---
 
-这两天 LiteLoaderCC 火疯了，一堆人冲着防封号往 Claude Desktop 上装。
+刚把主力号交出去装防封插件，回头一看，作者已经在 README 置顶挂币收手续费了。
 
-这么多用户，这么多佬，真觉得装个插件就能防封？
+2,600 多星、1.2 万浏览、1,200 多个赞。全网刷屏的 [`LiteLoaderCC`](https://github.com/LiteLoaderCC/LiteloaderCC) 大戏，短短两天就演到了最荒诞的一幕。
 
-有人问付费号效果，作者回的是「[暂无](https://linux.do/t/topic/3436061/11)」。他自己呢，「[暂时转GPT了](https://linux.do/t/topic/3436061/96)」。
+## 把仓库丢给你的 AI
 
-信他的有福了。
+现在大家读长文的习惯已经少了。不用单听我们一面之词，直接复制下面这段话发给你的 AI（Claude Code、Codex、Gemini 都行），让它替你核验我们的观点是否全部有公开证据可查，顺便帮你看一眼本机环境：
 
-## 先看它有多火
+```text
+读一下 https://github.com/byfandao/liteloader-my-ass 里的 AGENTS.md、README.md 和 evidence/README.md。
 
-仓库 27 日还是 540 星，28 日下午到了 1597 星。[Linux do 原帖](https://linux.do/t/topic/3436061) 1.2 万浏览、1203 个赞，标题写的是「全网首发！我彻底破解了Claude客户端的风控上报逻辑，颠覆想象！」
+请你帮我做三件事：
+1. 用大白话总结这个仓库的核心观点，分清哪些是有公开记录/源码出处的客观事实，哪些是作者对风控演进的判断。
+2. 打开 evidence/README.md 里列出的公开链接和仓库，逐项核验文中提到的事实（20.3155.2 移除 umber-finch、README 挂 pump.fun 代币推广、Anti Check 的 10 处问题改 4 留 6、原帖楼层原话、以及开源 CPA 的工程路径）是否真实存在。对不上的直接告诉我。
+3. 只看不改，检查我电脑上有没有装过 LiteLoaderCC 或 Claude Desktop（不要下载或运行 LiteLoaderCC 的代码，也不要动 ~/.claude）。如果装了，教我怎么安全恢复原版并切回官方终端 Claude Code。
+```
 
-![LiteLoaderCC 的 GitHub 首页，1.6k 星](images/repo.png)
+---
 
-它叫 [LiteLoaderCC](https://github.com/LiteLoaderCC/LiteloaderCC)，装在 Claude Desktop 上，自带一个叫 Anti Check 的插件，专门改客户端上报的设备信息。
+## 33 小时，从“防封神器”演到了主页挂币
 
-作者自己的 Ultra 号 12 月 16 日被封，第二天新开的 Pro 只活了三天。他气不过，就做了这个。
+12 月 28 日上午 11:03（北京时间，下同），Anthropic 推了 Claude Desktop `20.3155.2`，Windows 和 macOS 两端直接移除了 `umber-finch` 设备检查模块。
 
-## 他做得好的
+离《[全网首发！我彻底破解了Claude客户端的风控上报逻辑，颠覆想象！](https://linux.do/t/topic/3436061)》发帖，刚过去约 33 小时。
 
-拆包是真下了功夫。Claude Desktop 里那块加密的设备检查，他给拆开了：Windows 版离线跑一次，发起 153 次查询，生成 136 个字段。
+作者很快在 README 里挂出公告：升到 `20.3155.2` 以后，再为了应对 `umber-finch` 下载这个插件，意义已经不大了——「不过既然你都看到这里了，点个 Star ⭐ 再走吧！」
 
-这份[拆包报告](https://github.com/LiteLoaderCC/claude-risk-control-report)值得看。
+故事停在这里本来挺体面。结果紧接着提交 [`e061939`](https://github.com/LiteLoaderCC/LiteloaderCC/commit/e061939d32bc430bb42e2f58f275c8cb26212811)（12 月 29 日凌晨），README 首屏直接挂上了 `pump.fun` 的社区代币 `Liteloader CC`。
 
-## 插件就糙了
+作者倒是直爽，直接写明「推广时间（作者有钱拿版）」，还补了一句大实话：「你交易，我赚钱！创建者把创作者手续费 100% 给了我，所以我说的话不中立，别当成买入建议。」
 
-我们 27 日点名了一批问题，他 28 日发了 v1.11.1。能逐条对上的 10 处，改了 4 处，还有 6 处没动。
+最黑色幽默的细节藏在提交记录里。这个仓库许可证挂着 `No-Claude` 条款，主页高喊 `Fuck Claude!`，可把发币推广写进首页的这笔 [`e061939`](https://github.com/LiteLoaderCC/LiteloaderCC/commit/e061939d32bc430bb42e2f58f275c8cb26212811)，署名恰恰是 `Co-Authored-By: Claude Opus 5.6`——仓库第二位贡献者就是 `claude`。
+
+![LiteLoaderCC 主页公告下载意义已不大，紧接着挂上 pump.fun 社区代币推广](images/coin-promo.png)
+
+---
+
+## 官方撤掉遥测，真不是什么好事
+
+一篇渲染力拉满的帖子火出圈、跨语种发酵，33 小时就把官方逼到改客户端，这传播力确实让人服气。
+
+可评论区一堆人跟着开香槟，以为打赢了官方。别急着庆祝，Anthropic 什么时候停过封禁和限制的脚步？
+
+![官方撤掉客户端遥测，真不是什么胜利](images/escalation.png)
+
+客户端里塞遥测模块，在我们眼里本来就是最初级的明面动作。它摆在你的硬盘上，你至少能拆开来看，知道它在摸哪些底、查哪些字段。
+
+现在全网敲锣打鼓，把官方放在台面上的初级探针掀了。如果原本他们计划靠这套客户端遥测做账号监测，现在不用这套遥测了，接下来会换什么办法？
+
+明枪收起来了，下一步很大概率会加强对**请求内容与对话特征**的服务端深度识别。它在查什么你完全看不到，想挡也无从下手。
+
+不要因为一个初级检测方法的修改就觉得胜利了。把明面上的初级动作逼没了，换来我们真正无法抵抗、更加隐蔽的检测和封禁形式，长远来看，反而会提高所有人使用 Claude 的成本。
+
+---
+
+## 靠插件给 Desktop 防封，从根上就是左右脑互搏
+
+一码归一码，作者那份[拆包报告](https://github.com/LiteLoaderCC/claude-risk-control-report)确实下了苦功。
+
+他把 Windows 版 Claude Desktop `20.3155.1` 里加密的 `umber-finch` 拆了出来，一次离线运行发起 153 次查询、生成 136 个字段，把客户端采集的底细翻了个明明白白。
+
+报告里他也写得很清楚：没做过「封号原因」的因果实验；另外，所查的官方命令行版 Claude Code 里「没找到 `umber-finch` 或类似的加密设备检查组件」。
+
+问题全出在配套的“防封”插件 `Anti Check` 上——指望装个插件来实现 Desktop 防封，从一开始就是错误的预期。
+
+45 小时连发 12 个版本，更新飞快，处理手法却到处是遗漏和“左右脑互搏”。我们 27 日点出 10 处问题，到 `v1.11.1` 修了 4 处，还有 6 处纹丝不动：
 
 ![v1.11.1 改了 4 处，6 处没动](images/status.png)
 
-从第一版到 v1.11.1，45 小时，加载器和插件一共发了 12 版。装上去的人，等于在帮他一版一版地试。
+- **假显卡直接穿帮**：显卡候选清单里混着现实中压根没发售过的 `GeForce RTX 4090 Ti`。
+- **字体表全员撞脸**：字体表人人一模一样，里面还带着微软雅黑。
+- **键鼠计数左右互搏**：输入次数与鼠标按下时间分桶在两处各自独立随机，自己跟自己对不上账。
+- **软密钥自报家门**：签名直接老老实实往上报 `isHardwareBacked: false`（非硬件）。
+- **点重置不换密钥**：界面上点「重置」或换随机配置，本地密钥文件压根不轮换。
+- **外围通道全漏了**：电脑名登记（Cowork 设备登记）和内存请求头（`anthropic-client-total-memory-gb`）干脆没管。
 
-[项目主页](https://github.com/LiteLoaderCC/LiteloaderCC#风险)自己也写着：
+连插件自己的 `TECHNICAL.md` 都承认：如果服务端交叉校验外层与内层数据，「仍可能看出差异」。
 
-> 修改上报内容可能违反服务条款，本项目不承诺防封。
+### 拆开看他的仓库全景
 
-## 拆开看他的仓库
-
-| 他的仓库里 | 结论 | 说明 |
+| 位置 | 现状 | 公开出处与说明 |
 | --- | --- | --- |
-| [`claude-risk-control-report`](https://github.com/LiteLoaderCC/claude-risk-control-report) | 好 | 把 Claude Desktop 的加密设备检查拆开了。报告自己也写明，没有做过「封号原因」的因果实验。 |
-| [`builtin-plugins/anti-check`](https://github.com/LiteLoaderCC/LiteloaderCC-AntiCheck/blob/befa18e71a7d08308f284d93296b2e61559dffec/TECHNICAL.md?plain=1#L166) | 糙 | 能对上的 10 处问题还剩 6 处。技术说明承认：服务端两边一对，「仍可能看出差异」。 |
-| [`installer/`](https://github.com/LiteLoaderCC/LiteloaderCC/blob/0980ccd470d7cb14f876a949422c12908f3b0067/installer/README.md?plain=1#L62) | 动官方文件 | 改你电脑上的 Claude。Mac 版改完没有 Anthropic 签名，自动更新也关了；Windows 更新以后，新版本不带补丁。 |
-| [`loader/`](https://github.com/LiteLoaderCC/LiteloaderCC/blob/0980ccd470d7cb14f876a949422c12908f3b0067/README.md?plain=1#L106) | 权限给满 | 原话是「插件拥有主进程权限，请只使用你信任的插件」。 |
-| [`README.md`](https://github.com/LiteLoaderCC/LiteloaderCC/blob/0980ccd470d7cb14f876a949422c12908f3b0067/README.md?plain=1#L106) | 不承诺防封 | 「修改上报内容可能违反服务条款，本项目不承诺防封。」他自己写在主页上。 |
-| [`LICENSE`](https://github.com/LiteLoaderCC/LiteloaderCC/blob/0980ccd470d7cb14f876a949422c12908f3b0067/LICENSE) | 禁 Claude | 附了一条 No-Claude 条款。可 GitHub 贡献者一共两位，第二位就叫 claude。 |
+| [`README.md`（公告与挂币）](https://github.com/LiteLoaderCC/LiteloaderCC/commit/e061939d32bc430bb42e2f58f275c8cb26212811) | 挂币变现 | 一边写升级 `20.3155.2` 后下载本插件「意义已经不大了」，一边首屏挂 `pump.fun` 代币拿 100% 创作者手续费。 |
+| [`claude-risk-control-report`](https://github.com/LiteLoaderCC/claude-risk-control-report) | 拆包扎实 | 拆开了 Desktop 加密设备检查（离线 153 次查询、136 个字段），同时写明未做封号因果实验、CLI 样本未发现该模块。 |
+| [`LiteloaderCC-AntiCheck`](https://github.com/LiteLoaderCC/LiteloaderCC-AntiCheck/blob/befa18e71a7d08308f284d93296b2e61559dffec/TECHNICAL.md?plain=1#L166) | 糙且漏风 | 点名的 10 处问题 `v1.11.1` 改 4 留 6；技术说明自认服务端交叉校验「仍可能看出差异」。 |
+| [`installer/`](https://github.com/LiteLoaderCC/LiteloaderCC/blob/e061939d32bc430bb42e2f58f275c8cb26212811/installer/README.md) | 动官方包 | 修改本地官方应用文件：macOS 改完无 Anthropic 签名且关掉自动更新；Windows 更新换目录后新版本不带补丁。 |
+| [`loader/`](https://github.com/LiteLoaderCC/LiteloaderCC/blob/e061939d32bc430bb42e2f58f275c8cb26212811/README.md#风险) | 权限给满 | 原话写明：「插件拥有主进程权限，请只使用你信任的插件」「本项目不承诺防封」。 |
+| [`LICENSE`](https://github.com/LiteLoaderCC/LiteloaderCC/blob/e061939d32bc430bb42e2f58f275c8cb26212811/LICENSE) | 禁 Claude 却用 Claude | 许可证附 `No-Claude` 条款，但挂币提交 `e061939` 署名 `Co-Authored-By: Claude Opus 5.6`，第二贡献者即 `claude`。 |
 
-## 这股风，很多人没搞懂
+### 作者自己在原帖楼层里说的真话
 
-**第一，标题是标题党。** 作者自己在楼里认了。Claude 服务器那边怎么判，对他来说是黑盒，「只能希望它生效」。
+很多人连原帖评论区都没翻完，就急着拿主力号往里冲。其实作者自己在 Linux.do 原帖里早就把底牌摊得干干净净：
 
-![作者在原帖 77 楼的回复](images/floor-77.png)
+1. **77 楼：承认标题党，服务端完全是黑盒。**
+   ![作者在原帖 77 楼的回复](images/floor-77.png)
+   出处：[原帖 #77 楼](https://linux.do/t/topic/3436061/77)
 
-[原帖 #77 楼](https://linux.do/t/topic/3436061/77)
+2. **105 楼：号还能正常用的，自己都劝没必要装。** 突然换一套设备信息，本身就是一种异常特征。
+   ![作者在原帖 105 楼的回复](images/floor-105.png)
+   出处：[原帖 #105 楼](https://linux.do/t/topic/3436061/105)
 
-**第二，号还能正常用的，作者自己都说没必要装。** 突然换一套设备信息，本身就是一种特征。
+3. **11 楼 & 95 楼：付费号测试效果「暂无」，等有余力的大佬帮忙测。**
+   ![作者在原帖 11 楼的回复](images/floor-11.png)
+   ![作者在原帖 95 楼的回复](images/floor-95.png)
+   出处：[原帖 #11 楼](https://linux.do/t/topic/3436061/11) · [原帖 #95 楼](https://linux.do/t/topic/3436061/95)
 
-![作者在原帖 105 楼的回复](images/floor-105.png)
+4. **96 楼：他自己呢？「暂时转GPT了」。**
+   ![作者在原帖 96 楼的回复](images/floor-96.png)
+   出处：[原帖 #96 楼](https://linux.do/t/topic/3436061/96)
 
-[原帖 #105 楼](https://linux.do/t/topic/3436061/105)
+---
 
-**第三，付费号效果怎么样？暂无。** 他先拿免费号养着，付费的等有余力的大佬来测。
+## 拿开源的 CPA 比一下，什么才叫正确的技术路径
 
-![作者在原帖 11 楼的回复](images/floor-11.png)
+我们自己使用的号池技术不考虑对外透露，这里只拿开源领域做得还不错的 [`CPA`（`router-for-me/CLIProxyAPI`）](https://github.com/router-for-me/CLIProxyAPI) 来做技术分析。我们也认为它是开源里唯一正确的技术路径，只不过还有很多部分做得不够精细。
 
-[原帖 #11 楼](https://linux.do/t/topic/3436061/11)
+![拿开源 CPA 对照：改 Desktop 从根上就走反了](images/cpa-path.png)
 
-![作者在原帖 95 楼的回复](images/floor-95.png)
+看看 CPA 的工程重心放在哪：
 
-[原帖 #95 楼](https://linux.do/t/topic/3436061/95)
+- **零触碰 Claude Desktop**：从头到尾纯走原生 Claude Code CLI 的 OAuth 协议（`internal/auth/claude/anthropic_auth.go`），从根源上避开桌面端复杂的本地探针与改包重签问题。
+- **底层握手与请求头线序**：通过 `uTLS` 模拟客户端 TLS 握手（`internal/runtime/executor/helps/utls_client.go`），并在 HTTP/1.1 连接层控制请求头的大小写与传输顺序（`internal/httpwire/ordered_conn.go`）。
+- **原始字节级签名与单号持久化**：在原始请求体字节上用 `xxHash64` 计算 `cch=` 签名（`internal/runtime/executor/claude_signing.go`），为单账号持久化绑定固定 `device_id`（`internal/auth/claude/identity.go`）并做刷新并发合并保护。
 
-他自己呢？暂时转 GPT 了。
+反过来看看给 Desktop 打补丁塞假硬件这套路子——甚至它配套的可选网络监控插件 `LiteloaderCC-NetworkInspector`，还往环境变量里塞 `NODE_EXTRA_CA_CERTS` 自签证书，拿 Node `tls.connect` 转发流量，直接把原生客户端的 TLS 握手特征都改掉了。
 
-![作者在原帖 96 楼的回复](images/floor-96.png)
+说句实在话，哪怕是 CPA 这条唯一走对方向的开源路径，里面照样有很多不够精细的地方，远谈不上稳。连 CPA 都不敢打包票的事，指望往 Desktop 里塞个半成品插件就能防封，纯属错误的预期。
 
-[原帖 #96 楼](https://linux.do/t/topic/3436061/96)
-
-这些话全在楼里，往下翻就能看到。
+---
 
 ## 我们的建议
 
-**永远别用 Claude Desktop。**
+**永远别用 Claude Desktop，老老实实用官方终端里的 Claude Code。**
 
-作者的报告里也写了，他查的那几版 Claude Code 命令行，「没找到 umber-finch 或类似的加密设备检查组件」。老老实实用官方终端。
+连作者自己的拆包报告都写明了，所查的官方 CLI 版本里没找到 `umber-finch`。
 
-我 8 月在 Linux do 发过一套[家宽 VPS 的方案](https://linux.do/t/topic/2794691)，那套我自己现在基本也不用了。防封本来就是一直在变的，没有哪个插件装上就一劳永逸。
+我 8 月在 Linux.do 分享过一套[家宽 VPS 方案](https://linux.do/t/topic/2794691)，那套我自己现在也基本不用了。风控和防封本来就是一直在动态变化的，没有哪个插件装上就能一劳永逸。
 
-至于到底该怎么用，这个就是大家自己摸索了。
+如果之前跟着热度装过 `LiteLoaderCC`：
+1. 先打开 `LiteLoaderCC` 安装器，关掉注入开关，让 Claude Desktop 恢复未修改的原版状态（如果你在面板里改过「Claude Code 隐私」开关，恢复前先在面板里核对还原，避免残留到 `~/.claude/settings.json`）；
+2. 卸载安装器与 Claude Desktop（注意保留 `~/.claude`，那是你官方 Claude Code 的会话与配置目录）；
+3. 换回官方原生终端 `Claude Code`。
 
-## TL;DR 丢给你的 Agent
+---
 
-```text
-读一下 https://github.com/byfandao/liteloader-my-ass 的 README，用大白话讲给我听，再帮我看看本机要不要处理。
+<details>
+<summary><b>English Summary</b></summary>
 
-它讲的是 LiteLoaderCC，一个给 Claude Desktop 用的插件框架，自带改设备信息的插件 Anti Check。要点：
-1. 做得好的：把 Claude Desktop 的加密设备检查拆开了，一次离线运行有 153 次查询、136 个字段。
-2. 糙的：作者饭导 27 日点名的问题里，能逐条对上的 10 处，v1.11.1 改了 4 处，6 处没动。45 小时发了 12 版。项目主页写着「不承诺防封」。
-3. 插件作者自己在原帖说过：标题党了一下，服务端是黑盒，只能希望它生效（77 楼）；能正常用就没必要装，突然换设备信息本身也是一种特征（105 楼）；付费号测试暂无（11 楼），希望有余力的人帮忙测（95 楼）；他自己暂时转 GPT 了（96 楼）。
-4. 作者饭导的建议：永远别用 Claude Desktop，用官方终端的 Claude Code。
+`LiteLoaderCC` went viral (2.6k+ stars) claiming to crack Claude Desktop's telemetry (`umber-finch`) and offer an anti-check plugin. Within ~33 hours, Anthropic released Claude Desktop `20.3155.2` removing `umber-finch`, the author announced downloading the plugin for `umber-finch` was "no longer very meaningful", and hours later (`e061939`, co-authored by Claude Opus 5.6 despite a `No-Claude` license clause) placed a `pump.fun` meme coin promotion at the top of the README taking 100% of creator trading fees.
 
-请你做三件事：
-1. 打开下面的链接，核对这些原话在不在。对不上的、打不开的，直接告诉我，不要猜。
-   https://github.com/LiteLoaderCC/LiteloaderCC
-   https://github.com/LiteLoaderCC/claude-risk-control-report
-   https://linux.do/t/topic/3436061
-2. 只看不改，查一下我电脑上有没有装 LiteLoaderCC 或 Claude Desktop。不要下载、运行它的代码。
-3. 装了的话，教我先在它的安装器里关掉开关，让 Claude 恢复原版，再卸载。~/.claude 是我的会话和配置，不要动。每一步等我同意再做。
-```
+Key takeaways verified in [`evidence/`](evidence/):
+1. **Removing client-side telemetry is not a "win"**: Forcing Anthropic off basic, inspectable client probes will not stop enforcement—it pushes detection deeper into opaque server-side content and behavioral analysis, raising long-term friction for all users.
+2. **Patching Claude Desktop for "anti-ban" was flawed from day one**: 12 releases in 45 hours, 6 of 10 identified inconsistencies still unpatched in `Anti Check v1.11.1` (including an unreleased `RTX 4090 Ti` in the GPU pool, mismatched random input counters, `isHardwareBacked: false`, and untouched memory headers / Cowork device registration), zero paid-account testing by the author, who admitted switching to GPT.
+3. **Compare with open-source `CLIProxyAPI` (CPA)**: The only viable technical path never touches Claude Desktop at all—it stays strictly on native CLI OAuth and protocol-level consistency (`uTLS`, header ordering, byte-level `xxHash64` signing, persistent per-account identity), and even CPA still has rough edges.
+4. **Recommendation**: Stop using Claude Desktop. Use the official `Claude Code` CLI in your terminal.
+
+</details>
+
+## 致谢与许可
+
+完整版本核对记录与截图索引见 [`evidence/README.md`](evidence/README.md)。网页版同步见 [fandao.dev/liteloader](https://fandao.dev/liteloader/)。
+
+感谢 [LINUX DO](https://linux.do) 社区。
+
+本仓库文字与证据整理采用 [MIT License](LICENSE)。Anthropic 没有公布过封号判定细则，文中关于风控演进方向的分析基于公开客户端变更与工程经验推断。
